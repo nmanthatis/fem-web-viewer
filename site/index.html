@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>FEM Viewer</title>
-<link rel="stylesheet" href="style.css?v=20261129190657">
+<link rel="stylesheet" href="style.css?v=20261217170357">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 16 16%27%3E%3Ccircle cx=%278%27 cy=%278%27 r=%277%27 fill=%27%235aa9ff%27/%3E%3C/svg%3E">
 <script>
   try { const t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
@@ -24,6 +24,8 @@
   const el = document.getElementById('cards');
   try {
     const cases = await (await fetch('cases/index.json', { cache: 'no-store' })).json();
+    // optional: cases/group_notes.json = { "<section name>": { "href": "page.html", "label": "notes" } } adds a link to the section heading
+    let notes = {}; try { const r = await fetch('cases/group_notes.json', { cache: 'no-store' }); if (r.ok) notes = await r.json(); } catch (e) {}
     el.innerHTML = '';
     if (!cases.length) el.innerHTML = '<div class="muted">No cases yet.</div>';
     cases.sort((a, b) => ((a.group || '') === '') - ((b.group || '') === '') || (a.group || '').localeCompare(b.group || '') || a.title.localeCompare(b.title));
@@ -37,6 +39,7 @@
         if (top !== lastTop) {
           lastTop = top;
           const h = document.createElement('h2'); h.className = 'group'; h.textContent = top || 'Other';
+          if (notes[top]) { const a = document.createElement('a'); a.href = notes[top].href; a.textContent = notes[top].label || 'notes'; a.style.cssText = 'margin-left:12px;text-transform:none;letter-spacing:0;font-size:13px;font-weight:400'; h.appendChild(a); }
           if (g || cases.some(x => x.group)) el.appendChild(h);
         }
         if (rest.length) { const h3 = document.createElement('h3'); h3.className = 'subgroup'; h3.textContent = rest.join(' / '); el.appendChild(h3); }

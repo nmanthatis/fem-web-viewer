@@ -571,6 +571,421 @@
   "preview": true
  },
  {
+  "name": "r143_a1_abaqus_closed",
+  "title": "1 \u00b7 Abaqus OCS13 diseased closed shape, rigid fit to the BiV annulus",
+  "description": "Step 1. The closed shape of the Abaqus OCS13 diseased model, moved rigidly (10.94 deg, no scale) onto the annulus of run 142 at 40 mmHg. Gray ring = the BiV annulus it has to fit (mismatch after the fit: median 2.48 mm, max 4.67). Opening 13.4 mm2. Opens looking down the annulus from the atrial side, septal leaflet at the top.",
+  "group": "Run 143: OCS13 diseased closed shape in the BiV/A \u00b7 Target and chord sets (Steps 1-3, 7)",
+  "nFrames": 1,
+  "nVerts": 11500,
+  "nTris": 21662,
+  "fields": [
+   "height_above_annulus_plane_mm",
+   "gap_to_other_leaflet_mm"
+  ],
+  "encrypted": false,
+  "sizeMB": 0.5,
+  "preview": true
+ },
+ {
+  "name": "r143_a2_target_round1",
+  "title": "2 \u00b7 Target, round 1: Abaqus closed shape transferred to the BiV annulus",
+  "description": "Step 1. The rigid-fitted shape with the remaining annulus mismatch spread smoothly over the leaflets, so its annulus is exactly run 142's. Opening 98.5 mm2 (Abaqus 13.4): the BiV annulus is 18 % larger in area and the leaflets move apart with it. Opens looking down the annulus from the atrial side, septal leaflet at the top.",
+  "group": "Run 143: OCS13 diseased closed shape in the BiV/A \u00b7 Target and chord sets (Steps 1-3, 7)",
+  "nFrames": 1,
+  "nVerts": 11193,
+  "nTris": 21654,
+  "fields": [
+   "height_above_annulus_plane_mm",
+   "moved_by_transfer_mm",
+   "distance_from_run142_end_mm",
+   "gap_to_other_leaflet_mm"
+  ],
+  "encrypted": false,
+  "sizeMB": 0.6,
+  "preview": true
+ },
+ {
+  "name": "r143_a3_run142_end",
+  "title": "3 \u00b7 Starting point: run 142 at 40 mmHg (84 old chords)",
+  "description": "The valve of the parent run 142 at its last frame (t 0.17 s, 40 mmHg), coloured by the distance of every node to the round-1 target: median 6.7 mm, 90th percentile 12.0, max 17.3. Opening 96.1 mm2. Opens looking down the annulus from the atrial side, septal leaflet at the top.",
+  "group": "Run 143: OCS13 diseased closed shape in the BiV/A \u00b7 Target and chord sets (Steps 1-3, 7)",
+  "nFrames": 1,
+  "nVerts": 11193,
+  "nTris": 21664,
+  "fields": [
+   "height_above_annulus_plane_mm",
+   "distance_to_target_mm",
+   "gap_to_other_leaflet_mm"
+  ],
+  "encrypted": false,
+  "sizeMB": 0.5,
+  "preview": true
+ },
+ {
+  "name": "r143_a4_chords_heads",
+  "title": "4 \u00b7 Chord set \"heads\": 189 chords from the six existing papillary heads",
+  "description": "Steps 2-3. The round-1 target with the 189 insertions of the lab pipeline (default settings) joined to the six papillary-head tips of the BiV wall at the end of run 142. Chords per tip 46 / 27 / 24 / 47 / 18 / 27; 117 chords are shorter here than in the open mesh. Opens from the ventricular side, where the chords (gray rods) are; septal leaflet at the top.",
+  "group": "Run 143: OCS13 diseased closed shape in the BiV/A \u00b7 Target and chord sets (Steps 1-3, 7)",
+  "nFrames": 1,
+  "nVerts": 11199,
+  "nTris": 21654,
+  "fields": [
+   "height_above_annulus_plane_mm"
+  ],
+  "encrypted": false,
+  "sizeMB": 0.4,
+  "preview": true
+ },
+ {
+  "name": "r143_a5_chords_arcs",
+  "title": "5 \u00b7 Chord set \"arcs\": 189 chords from the pipeline's 25 arc points",
+  "description": "Steps 2-3. The same target and insertions, joined to the lab pipeline's own papillary points (three arcs below the commissures; 25 distinct points), each moved with its nearest wall node of run 142. 65 chords are shorter here than in the open mesh. Opens from the ventricular side, where the chords (gray rods) are; septal leaflet at the top.",
+  "group": "Run 143: OCS13 diseased closed shape in the BiV/A \u00b7 Target and chord sets (Steps 1-3, 7)",
+  "nFrames": 1,
+  "nVerts": 11218,
+  "nTris": 21654,
+  "fields": [
+   "height_above_annulus_plane_mm"
+  ],
+  "encrypted": false,
+  "sizeMB": 0.4,
+  "preview": true
+ },
+ {
+  "name": "r143_a6_target_round2",
+  "title": "6 \u00b7 Target, round 2: the same transfer onto the annulus heads round 1 ended with",
+  "description": "Steps 6-7. The annulus of heads round 1 ended smaller (944.8 mm2) than run 142's (1145.3), so the target was rebuilt on it: opening 43.3 mm2, area within 1 mm of another leaflet 208 mm2 (Abaqus 13.4 / 290). Opens looking down the annulus from the atrial side, septal leaflet at the top.",
+  "group": "Run 143: OCS13 diseased closed shape in the BiV/A \u00b7 Target and chord sets (Steps 1-3, 7)",
+  "nFrames": 1,
+  "nVerts": 11193,
+  "nTris": 21662,
+  "fields": [
+   "height_above_annulus_plane_mm",
+   "moved_by_transfer_mm",
+   "distance_from_heads_round1_end_mm",
+   "gap_to_other_leaflet_mm"
+  ],
+  "encrypted": false,
+  "sizeMB": 0.6,
+  "preview": true
+ },
+ {
+  "name": "r143_b1_valve_heads_clamp",
+  "title": "1 \u00b7 Valve only, heads, rule \"clamp\"",
+  "description": "Step 4. Valve alone: annulus and chord origins driven to their run-142 end positions, 40 mmHg by 0.05 s, held to 0.1 s. Rule clamp: no chord shorter than in the open mesh. End: node distance to target median 5.24 mm, opening 108.1 mm2, chord force sum 5.4 N. Fields: height above the annulus plane (+ = atrial side), distance to the target (leaflet nodes; 0 on everything else), largest principal stress.",
+  "group": "Run 143: OCS13 diseased closed shape in the BiV/B \u00b7 Valve-only runs (Step 4)",
+  "nFrames": 26,
+  "nVerts": 11199,
+  "nTris": 21664,
+  "fields": [
+   "height_above_annulus_plane_mm",
+   "distance_to_target_mm",
+   "stress_p1_kPa"
+  ],
+  "encrypted": false,
+  "sizeMB": 7.2,
+  "preview": true
+ },
+ {
+  "name": "r143_b2_valve_heads_retract",
+  "title": "2 \u00b7 Valve only, heads, rule \"retract\"",
+  "description": "Step 4. As 1, but every chord has its target length as rest length (117 chords start from their own origin node, which moves to the tip during the ramp). End: node distance to target median 2.99 mm, opening 166.1 mm2, chord force sum 13.2 N. Fields: height above the annulus plane (+ = atrial side), distance to the target (leaflet nodes; 0 on everything else), largest principal stress.",
+  "group": "Run 143: OCS13 diseased closed shape in the BiV/B \u00b7 Valve-only runs (Step 4)",
+  "nFrames": 26,
+  "nVerts": 11315,
+  "nTris": 21664,
+  "fields": [
+   "height_above_annulus_plane_mm",
+   "distance_to_target_mm",
+   "stress_p1_kPa"
+  ],
+  "encrypted": false,
+  "sizeMB": 7.3,
+  "preview": true
+ },
+ {
+  "name": "r143_b3_valve_arcs_clamp",
+  "title": "3 \u00b7 Valve only, arcs, rule \"clamp\"",
+  "description": "Step 4. Chords from the 25 arc points, rule clamp. End: node distance to target median 3.09 mm, opening 165.3 mm2, chord force sum 6.3 N. Fields: height above the annulus plane (+ = atrial side), distance to the target (leaflet nodes; 0 on everything else), largest principal stress.",
+  "group": "Run 143: OCS13 diseased closed shape in the BiV/B \u00b7 Valve-only runs (Step 4)",
+  "nFrames": 26,
+  "nVerts": 11218,
+  "nTris": 21664,
+  "fields": [
+   "height_above_annulus_plane_mm",
+   "distance_to_target_mm",
+   "stress_p1_kPa"
+  ],
+  "encrypted": false,
+  "sizeMB": 7.3,
+  "preview": true
+ },
+ {
+  "name": "r143_b4_valve_arcs_retract",
+  "title": "4 \u00b7 Valve only, arcs, rule \"retract\"",
+  "description": "Step 4. Chords from the 25 arc points, rule retract (65 own origin nodes). The closest of the four: node distance to target median 2.06 mm (max 20.4), opening 174.6 mm2, chord force sum 9.8 N. Fields: height above the annulus plane (+ = atrial side), distance to the target (leaflet nodes; 0 on everything else), largest principal stress.",
+  "group": "Run 143: OCS13 diseased closed shape in the BiV/B \u00b7 Valve-only runs (Step 4)",
+  "nFrames": 26,
+  "nVerts": 11268,
+  "nTris": 21664,
+  "fields": [
+   "height_above_annulus_plane_mm",
+   "distance_to_target_mm",
+   "stress_p1_kPa"
+  ],
+  "encrypted": false,
+  "sizeMB": 7.3,
+  "preview": true
+ },
+ {
+  "name": "r143_c1_biv_heads_round1",
+  "title": "1 \u00b7 BiV run, heads, round 1",
+  "description": "Step 5. Run 142's deck (fill to 4 mmHg, contraction to 40 mmHg at t 0.15 s, hold to 0.17) with the 189 \"heads\" chords, rule retract. Ended normally. End: opening 84.6 mm2, annulus 944.8 mm2 (run 142: 1145.3), node distance to the round-1 target median 4.60 mm. Fields: height above the annulus plane (+ = atrial side), distance to the target (leaflet nodes; 0 on everything else), largest principal stress.",
+  "group": "Run 143: OCS13 diseased closed shape in the BiV/C \u00b7 Runs in the contracting BiV (Steps 5, 6, 10)",
+  "nFrames": 26,
+  "nVerts": 20589,
+  "nTris": 40214,
+  "fields": [
+   "height_above_annulus_plane_mm",
+   "distance_to_target_mm",
+   "stress_p1_kPa"
+  ],
+  "encrypted": false,
+  "sizeMB": 13.3,
+  "preview": true
+ },
+ {
+  "name": "r143_c2_biv_arcs_round1",
+  "title": "2 \u00b7 BiV run, arcs, round 1",
+  "description": "Step 5. The same deck with the 189 \"arcs\" chords (25 origins tied to the wall), rule retract. Ended normally. End: opening 38.6 mm2, annulus 1031.1 mm2, node distance to the round-1 target median 4.83 mm (max 25.2). Fields: height above the annulus plane (+ = atrial side), distance to the target (leaflet nodes; 0 on everything else), largest principal stress.",
+  "group": "Run 143: OCS13 diseased closed shape in the BiV/C \u00b7 Runs in the contracting BiV (Steps 5, 6, 10)",
+  "nFrames": 26,
+  "nVerts": 20542,
+  "nTris": 40214,
+  "fields": [
+   "height_above_annulus_plane_mm",
+   "distance_to_target_mm",
+   "stress_p1_kPa"
+  ],
+  "encrypted": false,
+  "sizeMB": 13.3,
+  "preview": true
+ },
+ {
+  "name": "r143_c3_biv_heads_round2",
+  "title": "3 \u00b7 BiV run, heads, round 2 (chord lengths rebuilt on round 1's end)",
+  "description": "Step 6. Same insertions and tips; lengths taken from the round-2 target and the tips where round 1 left them. Ended normally. End: opening 83.3 mm2 (round 1: 84.6), node distance to its own target median 3.02 mm; 1328 anterior nodes stay more than 10 mm away, on the atrial side. Fields: height above the annulus plane (+ = atrial side), distance to the target (leaflet nodes; 0 on everything else), largest principal stress.",
+  "group": "Run 143: OCS13 diseased closed shape in the BiV/C \u00b7 Runs in the contracting BiV (Steps 5, 6, 10)",
+  "nFrames": 26,
+  "nVerts": 20600,
+  "nTris": 40214,
+  "fields": [
+   "height_above_annulus_plane_mm",
+   "distance_to_target_mm",
+   "stress_p1_kPa"
+  ],
+  "encrypted": false,
+  "sizeMB": 13.3,
+  "preview": true
+ },
+ {
+  "name": "r143_c4_biv_ocs13_constants_stopped",
+  "title": "4 \u00b7 BiV run with the OCS13 diseased leaflet constants (STOPPED)",
+  "description": "Step 10. Heads round 2 with the Abaqus OCS13 diseased leaflet constants instead of the deck's own. Stopped after 33 min at t 0.0478 of 0.17 s (pressure still 4 mmHg); 15 frames, t 0 to 0.0476 s. Distance is to the round-2 target. Fields: height above the annulus plane (+ = atrial side), distance to the target (leaflet nodes; 0 on everything else), largest principal stress.",
+  "group": "Run 143: OCS13 diseased closed shape in the BiV/C \u00b7 Runs in the contracting BiV (Steps 5, 6, 10)",
+  "nFrames": 15,
+  "nVerts": 20600,
+  "nTris": 40214,
+  "fields": [
+   "height_above_annulus_plane_mm",
+   "distance_to_target_mm",
+   "stress_p1_kPa"
+  ],
+  "encrypted": false,
+  "sizeMB": 7.9,
+  "preview": true
+ },
+ {
+  "name": "r143_d1_fold_target",
+  "title": "1 \u00b7 Folded target (Step 8): three coaptation lines, no Abaqus shape",
+  "description": "Step 8. A closed shape built by geometry only on the end annulus of heads round 2: each leaflet laid in strips from its annulus arc to three lines that meet 3.3 mm below the annulus plane, at its own length x 1.181. Opening 28.0 mm2; free margin 4.2 mm below the plane (run end 11.0). Opens looking down the annulus from the atrial side, septal leaflet at the top.",
+  "group": "Run 143: OCS13 diseased closed shape in the BiV/D \u00b7 Geometric targets and the hand-shaped ceiling (Steps 8, 11)",
+  "nFrames": 1,
+  "nVerts": 11193,
+  "nTris": 21330,
+  "fields": [
+   "height_above_annulus_plane_mm",
+   "distance_from_heads_round2_end_mm"
+  ],
+  "encrypted": false,
+  "sizeMB": 0.5,
+  "preview": true
+ },
+ {
+  "name": "r143_d2_abaqus_transfer_round2_end",
+  "title": "2 \u00b7 Abaqus closed shape transferred to the end annulus of heads round 2",
+  "description": "Step 8. The same transfer as the targets, on the annulus heads round 2 ended with (925.7 mm2). Opening 38.1 mm2, area within 1 mm of another leaflet 224 mm2. This is the shape the caps of Step 13 are made from. Opens looking down the annulus from the atrial side, septal leaflet at the top.",
+  "group": "Run 143: OCS13 diseased closed shape in the BiV/D \u00b7 Geometric targets and the hand-shaped ceiling (Steps 8, 11)",
+  "nFrames": 1,
+  "nVerts": 11193,
+  "nTris": 21662,
+  "fields": [
+   "height_above_annulus_plane_mm",
+   "distance_from_heads_round2_end_mm",
+   "gap_to_other_leaflet_mm",
+   "moved_by_transfer_mm"
+  ],
+  "encrypted": false,
+  "sizeMB": 0.6,
+  "preview": true
+ },
+ {
+  "name": "r143_d3_round2_end_user_ceiling",
+  "title": "3 \u00b7 End of heads round 2 against the ceiling you shaped by hand",
+  "description": "Step 11. The leaflets at the end of heads round 2 with your exported ceiling (9 control points, 3.77 mm below to 2.50 mm above the annulus plane). 2152 anterior nodes are above it (399 mm2, up to 5.95 mm); posterior and septal none. Opens looking down the annulus from the atrial side, septal leaflet at the top.",
+  "group": "Run 143: OCS13 diseased closed shape in the BiV/D \u00b7 Geometric targets and the hand-shaped ceiling (Steps 8, 11)",
+  "nFrames": 1,
+  "nVerts": 13004,
+  "nTris": 24977,
+  "fields": [
+   "height_above_annulus_plane_mm",
+   "height_above_ceiling_mm"
+  ],
+  "encrypted": false,
+  "sizeMB": 0.6,
+  "preview": true
+ },
+ {
+  "name": "r143_d4_target_A_shortened",
+  "title": "4 \u00b7 Target A: Abaqus shape with the leaflets at our deck's lengths",
+  "description": "Step 11. The transferred Abaqus surface, with every node moved up the surface so the leaflets are as long as ours get (stretch 1.181). Opening 61.2 mm2, free margin 11.3 mm below the annulus plane. Shown with your ceiling: 1837 nodes are above it (up to 3.5 mm). Opens looking down the annulus from the atrial side, septal leaflet at the top.",
+  "group": "Run 143: OCS13 diseased closed shape in the BiV/D \u00b7 Geometric targets and the hand-shaped ceiling (Steps 8, 11)",
+  "nFrames": 1,
+  "nVerts": 13004,
+  "nTris": 24971,
+  "fields": [
+   "height_above_annulus_plane_mm",
+   "distance_from_heads_round2_end_mm"
+  ],
+  "encrypted": false,
+  "sizeMB": 0.6,
+  "preview": true
+ },
+ {
+  "name": "r143_d5_target_B_fold_under_ceiling",
+  "title": "5 \u00b7 Target B: leaflets folded under your ceiling",
+  "description": "Step 11. The fold of Step 8 with the strips laid 0.5 mm below your ceiling. Opening 30.6 mm2, free margin 3.6 mm below the annulus plane, no node above the ceiling; the head chords would be a median 4.35 mm longer than at the end of round 2. Opens from the ventricular side because the membrane hides the leaflets from the atrium; untick it under Parts to look from the atrial side.",
+  "group": "Run 143: OCS13 diseased closed shape in the BiV/D \u00b7 Geometric targets and the hand-shaped ceiling (Steps 8, 11)",
+  "nFrames": 1,
+  "nVerts": 13004,
+  "nTris": 24669,
+  "fields": [
+   "height_above_annulus_plane_mm",
+   "distance_from_heads_round2_end_mm"
+  ],
+  "encrypted": false,
+  "sizeMB": 0.6,
+  "preview": true
+ },
+ {
+  "name": "r143_e1_cap_exact",
+  "title": "1 \u00b7 Cap \"exact\" with the transferred Abaqus leaflets under it",
+  "description": "Step 13. The atrial-side envelope of the closed shape as it is: lowest point 16.7 mm below the annulus plane, 3458 triangles steeper than 60 deg; 1612 mm2 of the 2289 mm2 Abaqus leaflet area lies within 1 mm of it. Leaflets = the Abaqus closed shape on the end annulus of heads round 2, coloured by their height above this cap (+ = above it). Opens from the ventricular side because the membrane hides the leaflets from the atrium; untick it under Parts to look from the atrial side.",
+  "group": "Run 143: OCS13 diseased closed shape in the BiV/E \u00b7 Caps made from the Abaqus closed shape (Step 13)",
+  "nFrames": 1,
+  "nVerts": 18339,
+  "nTris": 35645,
+  "fields": [
+   "height_above_annulus_plane_mm",
+   "height_above_cap_mm"
+  ],
+  "encrypted": false,
+  "sizeMB": 0.8,
+  "preview": true
+ },
+ {
+  "name": "r143_e2_cap_cut8",
+  "title": "2 \u00b7 Cap \"valleys cut at 8 mm\" with the transferred Abaqus leaflets under it",
+  "description": "Step 13. The envelope with its valleys cut at 8 mm below the annulus plane and smoothed over 1 mm: 1023 triangles steeper than 60 deg; 1212 mm2 of Abaqus leaflet area within 1 mm. Leaflets = the Abaqus closed shape on the end annulus of heads round 2, coloured by their height above this cap (+ = above it). Opens from the ventricular side because the membrane hides the leaflets from the atrium; untick it under Parts to look from the atrial side.",
+  "group": "Run 143: OCS13 diseased closed shape in the BiV/E \u00b7 Caps made from the Abaqus closed shape (Step 13)",
+  "nFrames": 1,
+  "nVerts": 18339,
+  "nTris": 35645,
+  "fields": [
+   "height_above_annulus_plane_mm",
+   "height_above_cap_mm"
+  ],
+  "encrypted": false,
+  "sizeMB": 0.8,
+  "preview": true
+ },
+ {
+  "name": "r143_e3_cap_cut5",
+  "title": "3 \u00b7 Cap \"valleys cut at 5 mm\" with the transferred Abaqus leaflets under it",
+  "description": "Step 13. The envelope with its valleys cut at 5 mm and smoothed over 1 mm: 342 triangles steeper than 60 deg; 1042 mm2 of Abaqus leaflet area within 1 mm. Leaflets = the Abaqus closed shape on the end annulus of heads round 2, coloured by their height above this cap (+ = above it). Opens from the ventricular side because the membrane hides the leaflets from the atrium; untick it under Parts to look from the atrial side.",
+  "group": "Run 143: OCS13 diseased closed shape in the BiV/E \u00b7 Caps made from the Abaqus closed shape (Step 13)",
+  "nFrames": 1,
+  "nVerts": 18339,
+  "nTris": 35645,
+  "fields": [
+   "height_above_annulus_plane_mm",
+   "height_above_cap_mm"
+  ],
+  "encrypted": false,
+  "sizeMB": 0.8,
+  "preview": true
+ },
+ {
+  "name": "r143_e4_cap_cut3",
+  "title": "4 \u00b7 Cap \"valleys cut at 3 mm\" with the transferred Abaqus leaflets under it",
+  "description": "Step 13. The envelope with its valleys cut at 3 mm and smoothed over 1 mm (lowest point 3.3 mm): 202 triangles steeper than 60 deg; 899 mm2 of Abaqus leaflet area within 1 mm. Leaflets = the Abaqus closed shape on the end annulus of heads round 2, coloured by their height above this cap (+ = above it). Opens from the ventricular side because the membrane hides the leaflets from the atrium; untick it under Parts to look from the atrial side.",
+  "group": "Run 143: OCS13 diseased closed shape in the BiV/E \u00b7 Caps made from the Abaqus closed shape (Step 13)",
+  "nFrames": 1,
+  "nVerts": 18339,
+  "nTris": 35645,
+  "fields": [
+   "height_above_annulus_plane_mm",
+   "height_above_cap_mm"
+  ],
+  "encrypted": false,
+  "sizeMB": 0.8,
+  "preview": true
+ },
+ {
+  "name": "r143_f1_caprun_exact",
+  "title": "1 \u00b7 Cap run, cap \"exact\"",
+  "description": "Step 14. Our own leaflets, no chords, pushed against the rigid cap \"exact\": annulus moved to the end annulus of heads round 2 and cap lowered into place by 0.04 s, 40 mmHg and 1.2 N toward the ventricle on the free margin by 0.09 s, end 0.1 s. Distance is to the transferred Abaqus shape. Fields: height above the annulus plane (+ = atrial side), distance to the target (leaflet nodes; 0 on everything else), largest principal stress. Opens from the ventricular side because the membrane hides the leaflets from the atrium; untick it under Parts to look from the atrial side.",
+  "group": "Run 143: OCS13 diseased closed shape in the BiV/F \u00b7 Cap runs (Step 14)",
+  "nFrames": 26,
+  "nVerts": 18339,
+  "nTris": 35647,
+  "fields": [
+   "height_above_annulus_plane_mm",
+   "distance_to_target_mm",
+   "stress_p1_kPa"
+  ],
+  "encrypted": false,
+  "sizeMB": 11.9,
+  "preview": true
+ },
+ {
+  "name": "r143_f2_caprun_cut8",
+  "title": "2 \u00b7 Cap run, cap \"valleys cut at 8 mm\"",
+  "description": "Step 14. Our own leaflets, no chords, pushed against the rigid cap \"valleys cut at 8 mm\": annulus moved to the end annulus of heads round 2 and cap lowered into place by 0.04 s, 40 mmHg and 1.2 N toward the ventricle on the free margin by 0.09 s, end 0.1 s. Distance is to the transferred Abaqus shape. Fields: height above the annulus plane (+ = atrial side), distance to the target (leaflet nodes; 0 on everything else), largest principal stress. Opens from the ventricular side because the membrane hides the leaflets from the atrium; untick it under Parts to look from the atrial side.",
+  "group": "Run 143: OCS13 diseased closed shape in the BiV/F \u00b7 Cap runs (Step 14)",
+  "nFrames": 26,
+  "nVerts": 18339,
+  "nTris": 35647,
+  "fields": [
+   "height_above_annulus_plane_mm",
+   "distance_to_target_mm",
+   "stress_p1_kPa"
+  ],
+  "encrypted": false,
+  "sizeMB": 11.9,
+  "preview": true
+ },
+ {
   "name": "ocs12_febio_vs_abaqus",
   "title": "OCS12 diseased: FEBio (left) vs Abaqus (right), PM pull then 5.666 kPa",
   "description": "Standalone OCS12 diseased valve, two solvers on one clock (t 0-0.07; Abaqus times mapped with abaqus_febio_time.vtk.series): PM pull 0-0.02, pressure ramp to 5.666 kPa plus annulus motion 0.02-0.04, hold 0.04-0.07. Left: FEBio, pins/valve_ocs12_abaqus_equiv in biv_valve_pipeline (variant r5_annulus_afterpm): round-5 calibrated chordae (97 springs), annulus following the Abaqus path. Right: Abaqus with its truss chordae, shifted 71.7 mm along x. The two apply the annulus motion in a different order (Abaqus moves the annulus partly during the PM pull, FEBio holds it during the pull and applies the whole motion with the pressure), so they coincide only at the end state. At the end, median leaflet distance to Abaqus is 0.86 / 1.04 / 0.89 mm (Posterior / Anterior / Septal). Stress: FEBio VTK stress vs Abaqus membrane stress (mean of top/bottom surface); end-state von Mises median P/A/S 83/73/59 kPa (FEBio) vs 95/85/76 kPa (Abaqus).",
