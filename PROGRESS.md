@@ -149,9 +149,23 @@ FEBio runs use mm / kPa / mN / s / kg, so all stress fields are in kPa.
   displacement series resampled linearly onto 51 frames (dt 0.0014) and merged per frame by
   `scratch/merge_ocs12_febio_abaqus.py` into `scratch/ocs12_febio_vs_abaqus/merged.pvd` (not committed), then
   `export_case.py merged.pvd --fields displacement --parts 0-5 (FEBio/Abaqus P/A/S) --lines Chordae --line-radius 0.07
-  --frames 51`. Displacement only (Abaqus has no leaflet stress). Camera: `annulus_camera.py --ring-json` (both
-  annulus copies) `--up y`, atrial view, FEBio left. End-state median leaflet distance 0.86 / 1.04 / 0.89 mm (P/A/S),
-  sides 26.5 mm apart at the end. 27.7 MB. 2026-11-20 (user request).
+  --frames 51`. Camera: `annulus_camera.py --ring-json` (both annulus copies) `--up y`, atrial view, FEBio left.
+  End-state median leaflet distance 0.86 / 1.04 / 0.89 mm (P/A/S), sides 26.5 mm apart at the end. 2026-11-20 (user
+  request). Same day (commit 5a7df68), stress added because the user expected the Abaqus side to carry it: cell
+  scalars `stress|vm`, `stress|p1` (kPa) on both sides. FEBio: 3D von Mises and max principal of the VTK `stress`
+  tensor. Abaqus: membrane stress = 0.5 (S_neg + S_pos) x 1000 from
+  `biv_valve_pipeline/tests/chordae_vs_abaqus/abq/ex/abq_leaflet_S.npz` (S4R labels = FEBio quad ids, mapped by id;
+  frame k = abaqus.k.vtk), components interpolated on the FEBio clock, then plane-stress von Mises and max in-plane
+  principal. End vm median P/A/S 83/73/59 (FEBio) vs 95/85/76 kPa (Abaqus). Fields `displacement,stress|vm,stress|p1`,
+  default view stress vm 0-200 kPa; 41.2 MB. (This stress note is not committed yet.)
+
+- **Valve in the contracting BiV (T0-pressure curve)** › `biv_ocs13_pmheads_contraction_run70` (run 70,
+  `biv_valve_pipeline/runs/70_ocs13_pmheads_contraction_js`, NORMAL TERMINATION at t 0.17): OCS13 valve in the BiV wall
+  with PM heads, fill to 4 mmHg, then 4 -> 40 mmHg with T0 from the C2ft curve, LV 8 mmHg. `export_case.py --fields
+  displacement,stress,Lagrange_strain --parts 0-5 (3 leaflets, wall active / passive / outflow) --lines Chordae
+  --line-radius 0.07 --frames 51` (the 51 solver frames, 0.0034 s apart, no interpolation; 84 rods, VTK parts 6-89).
+  Camera copied from `pm_ocs13_patch_tie_r8`; preview rendered; public; 35.7 MB. Part names cannot contain commas
+  (`--part-names` splits on them). Commit e5c62a1, 2026-11-23 (PROGRESS entry itself not committed).
 
 ## Tried / set aside
 - Demo cases (`sphere_demo*`, `leaflet_frame40`) removed from the site on 2026-10-13; their synthetic
@@ -173,3 +187,59 @@ refine them with "Copy view" (then edit the preset and the existing case's `meta
 but not requested). Open nice-to-haves: per-case camera presets, side-by-side comparison, vector
 glyphs, volume export. The encryption path is untested since both cases went public
 (`make_preview.py --passphrase` exists but has not been exercised on a real encrypted case).
+
+- **Clip in RV** › `biv_ocs13L_clip_run83` (run 83, `biv_valve_pipeline/runs/83_ocs13L_clip4_then_contract_js`, ERROR
+  TERMINATION at t 0.1766 / 26.4 mmHg, last frame t 0.1733 ~25 mmHg): run 79 base, grasp at 11.7 mmHg, release to 4, close arms,
+  repressurize + contract. Published twice the same evening by two sessions (6a2e38b 21:34: 52 frames, stress|vm 0-200;
+  e8d6dea 21:38 + follow-up: replaced it). Live version: `export_case.py --fields displacement,stress,Lagrange_strain
+  --parts 0-8 (3 leaflets, 3 wall, 3 clip) --lines Chordae --line-radius 0.07 --frames 47 --default-field stress|p1
+  --default-range 0,500`, description states the error termination. Single distorted anterior-leaflet elements give stress
+  up to 1e21 in two frames (t ~0.14-0.15) and `Infinity` in meta.json (JSON.parse rejects it): stress min/max/frameMin/
+  frameMax capped by hand to the largest frame value under 1e5. Camera copied from run 70; preview rendered; public;
+  36.8 MB. Share link: https://nmanthatis.github.io/fem-web-viewer/cases/biv_ocs13L_clip_run83/ (2026-11-25).
+  Exporter does not guard against non-finite values yet.
+
+- **Clip in RV** › `biv_ocs13L_fibres` (2026-11-29, user: the final fibre result on the viewer to navigate): one frame, OCS13
+  layered wall (runs 76/79/83) with the rule-based fibre field (make_fibers.py, smooth 2, frame mode). Built by
+  `presentations/11_30_26/material/fibres_to_viewer.py` -> `fibres_viewer_ocs13L.vtu`: part 0 wall surface (point fields
+  helix angle / depth / LV-RV), part 1 fibres as crossed ribbons (4 tris per element) carrying the element value, so the
+  fibres colour by the field. `--frames 1`, defaults helix -76..60 coolwarm, run 70's camera, preview; public; 14.1 MB.
+
+- **Clip in RV** › `biv_ocs13L_clip_run90` (2026-11-29, user: "upload run 79 and 90 to the fem viewer ... add their links to
+  the presentation"): run 90 (`biv_valve_pipeline/runs/90_ocs13L_clip_grasp_fixed_local`, workstation 4.12, NORMAL
+  TERMINATION at t 0.2344, 40 mmHg): run 83's deck with the clip pose held fixed after the grasp. Run 83's recipe:
+  `--fields displacement,stress,Lagrange_strain --parts 0-8 --lines Chordae --line-radius 0.07 --default-field stress|p1
+  --default-range 0,500`, but `--frames 51` (62 solver frames, t 0-0.2344, dt 0.0047; keeps the bundle at 39.9 MB).
+  Septal-leaflet elements spike to ~1e19 kPa at t 0.075 and 0.141: stress ranges capped to the largest frame value under
+  1e5, as run 83. Run 83's camera; preview rendered; public.
+  https://nmanthatis.github.io/fem-web-viewer/cases/biv_ocs13L_clip_run90/
+  Run 79 was already live (`biv_ocs13_layered_contraction_run79`, 6fb1520), not re-exported.
+- **Tool page** `site/tools/clip_rig_ocs13L/index.html` = `biv_valve_pipeline/tools/clip_rig_79_ocs13L_4mmHg.html`
+  unchanged (Commissure Clip Rig, OCS13L at 4 mmHg; three@0.128.0 from jsdelivr). Not in the gallery index.
+  https://nmanthatis.github.io/fem-web-viewer/tools/clip_rig_ocs13L/ (user: to show it ad hoc).
+
+- **Run 143: OCS13 diseased closed shape in the BiV — PUBLISHED 2026-12-17 17:04 (commit 20db1ec, live page checked)** (2026-12-17, user: "can you
+  upload all steps to the fem_web_viewer? make a new page or folder and put them there with notes for me"). 25 cases
+  `r143_*` (116 MB with previews; site now 821 MB, GitHub Pages' soft limit is 1 GB) in one gallery section with
+  sub-headings A-F, plus a notes page `site/run143.html` (15 steps in order: the user's reason, what was done, the
+  README's numbers, cards to the cases; pending cases as dashed cards). Everything is generated by
+  `biv_valve_pipeline/runs/143_ocs13dis_target_chordae/scripts/web_export.py` from `scripts/web_manifest.py`
+  (`--list`, `NAME ...`, `--all`, `--page`); it writes a .vtu (static shapes) or a deformed-coordinate .vtu series
+  (runs, every other one of the 51 evenly spaced solver frames -> 26 frames) and calls `export_case.py` and
+  `make_preview.py`. Parts: three leaflets, wall / trunk / papillary heads or a cap / ceiling, chords or an annulus
+  ring as rods. Fields: height above the annulus plane (per frame), distance to the case's target, largest principal
+  stress (non-finite -> 0, capped at 1e5), plus gap / height-above-cap fields on static shapes. Camera written by the
+  script: down the annulus normal, septal leaflet up (biv frame up = (-1, 0, 0), as the other OCS13 cases), centred on
+  the annulus; cases with a cap or a chord set open from the ventricular side.
+  New in the site itself: `site/index.html` reads the optional `cases/group_notes.json` (`{section: {href, label}}`)
+  and puts a link next to that section's heading; `site/run143.html` is a plain page using `style.css`.
+  Checked with headless Chrome (CDP): gallery shows the 25 cards and the notes link; notes page 15 sections, 25
+  thumbnails loaded, no console error; all 25 cases open and render at their last frame without console errors.
+  Published with: `./publish.sh "add run 143 steps (25 cases) and notes page run143.html"`.
+  Pending cases (export by name when their runs end): `r143_f3_caprun_cut5`, `r143_f4_caprun_cut3`,
+  `r143_f5_caprun_cut8_rin0p1`, `r143_f6_caprun_cut8_rin0p1_rout0p25`, `r143_g1_cut8_stiff_chords`,
+  `r143_g2_cut8_closure`.
+  Added later on 2026-12-17 (commits a4e5967, f0e044d, 1b7d468): cap runs for the 5 / 3 / 10 / 12 mm cuts, the
+  closer-contact cap run, the stiff-chord slack run, the closure check and the BiV run with the 8 mm-cap chords;
+  notes page text updated each time. Now 33 `r143_*` cases; **site 912 MB of the 1 GB Pages soft limit**, so
+  further cases need something else to go first (ask the user before removing anything).
