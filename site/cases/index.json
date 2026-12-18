@@ -1037,6 +1037,40 @@
   "preview": true
  },
  {
+  "name": "r143_f7_caprun_cut10",
+  "title": "7 \u00b7 Cap run, cap \"valleys cut at 10 mm\"",
+  "description": "Step 14, depth series. The cap run with the valleys cut at 10 mm (smoothed over 1 mm). Opening at the end 51.2 mm2 (8 mm cut: 41.2). Distance is to the transferred Abaqus shape. Fields: height above the annulus plane (+ = atrial side), distance to the target (leaflet nodes; 0 on everything else), largest principal stress. Opens from the ventricular side because the membrane hides the leaflets from the atrium; untick it under Parts to look from the atrial side.",
+  "group": "Run 143: OCS13 diseased closed shape in the BiV/F \u00b7 Cap runs (Step 14)",
+  "nFrames": 26,
+  "nVerts": 18339,
+  "nTris": 35647,
+  "fields": [
+   "height_above_annulus_plane_mm",
+   "distance_to_target_mm",
+   "stress_p1_kPa"
+  ],
+  "encrypted": false,
+  "sizeMB": 11.9,
+  "preview": true
+ },
+ {
+  "name": "r143_f8_caprun_cut12",
+  "title": "8 \u00b7 Cap run, cap \"valleys cut at 12 mm\"",
+  "description": "Step 14, depth series. The cap run with the valleys cut at 12 mm (smoothed over 1 mm). Opening at the end 68.1 mm2 (8 mm cut: 41.2). Distance is to the transferred Abaqus shape. Fields: height above the annulus plane (+ = atrial side), distance to the target (leaflet nodes; 0 on everything else), largest principal stress. Opens from the ventricular side because the membrane hides the leaflets from the atrium; untick it under Parts to look from the atrial side.",
+  "group": "Run 143: OCS13 diseased closed shape in the BiV/F \u00b7 Cap runs (Step 14)",
+  "nFrames": 26,
+  "nVerts": 18339,
+  "nTris": 35647,
+  "fields": [
+   "height_above_annulus_plane_mm",
+   "distance_to_target_mm",
+   "stress_p1_kPa"
+  ],
+  "encrypted": false,
+  "sizeMB": 11.9,
+  "preview": true
+ },
+ {
   "name": "r143_g1_cut8_stiff_chords",
   "title": "1 \u00b7 Slacks: valve only, near-rigid chords of the cap-run lengths (8 mm cap)",
   "description": "Stage 3. Valve only, no cap: annulus and tips driven to their heads-round-2 end positions, 189 near-rigid chords with the lengths taken from the 8 mm cap run, 40 mmHg. The chord forces of this run give the rest lengths. Distance is to the transferred Abaqus shape. Fields: height above the annulus plane (+ = atrial side), distance to the target (leaflet nodes; 0 on everything else), largest principal stress.",
@@ -1068,6 +1102,23 @@
   ],
   "encrypted": false,
   "sizeMB": 7.3,
+  "preview": true
+ },
+ {
+  "name": "r143_g3_cut8_biv",
+  "title": "3 \u00b7 BiV run with the chords from the 8 mm cap shape",
+  "description": "The contracting BiV (run 142's deck) with the 189 heads chords at the rest lengths from the 8 mm cap shape and the slack step. Distance is to the Abaqus shape transferred to this run's own end annulus. Fields: height above the annulus plane (+ = atrial side), distance to the target (leaflet nodes; 0 on everything else), largest principal stress.",
+  "group": "Run 143: OCS13 diseased closed shape in the BiV/G \u00b7 Chords from the 8 mm cap run (stages 2-4)",
+  "nFrames": 26,
+  "nVerts": 20580,
+  "nTris": 40214,
+  "fields": [
+   "height_above_annulus_plane_mm",
+   "distance_to_target_mm",
+   "stress_p1_kPa"
+  ],
+  "encrypted": false,
+  "sizeMB": 13.3,
   "preview": true
  },
  {
